@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Al Zahra Landscaping | Expert Landscaping Services in Dubai</title>
+    <meta name="description" content="Comprehensive landscaping services in Dubai including villa landscaping, garden design, irrigation systems, lawn care, and outdoor construction. Get a free quote today.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#1a5632',
+                        'sand-beige': '#e0d2b4',
+                        'sage-green': '#7a8471',
+                        'warm-cream': '#f5f2e8',
+                        'soft-gold': '#d4af37'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'crimson': ['Crimson Text', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(245, 242, 232, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-nav.scrolled {
+            background: rgba(26, 86, 50, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5632 0%, #7a8471 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #1a5632 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 86, 50, 0.3);
+        }
+        
+        .service-detail-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(26, 86, 50, 0.15);
+        }
+        
+        .timeline-container {
+            position: relative;
+        }
+        
+        .timeline-step {
+            position: relative;
+            padding: 1rem 0 1rem 3rem;
+            border-left: 2px solid #e0d2b4;
+        }
+        
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -0.5rem;
+            top: 1.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: #1a5632;
+            border-radius: 50%;
+            border: 3px solid #f5f2e8;
+        }
+        
+        .timeline-step.active::before {
+            background: #d4af37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+        }
+        
+        .plant-selector {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .plant-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .plant-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(26, 86, 50, 0.15);
+        }
+        
+        .plant-card.selected {
+            border-color: #1a5632;
+            background: rgba(26, 86, 50, 0.05);
+        }
+        /* WhatsApp button */
+        
+.whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        text-decoration: none;
+        z-index: 1000;
+        }
+
+.whatsapp-content {
+        display: flex;
+        align-items: center;
+        background-color: #25D366;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 18px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        font-family: Arial, sans-serif;
+        }
+
+.whatsapp-icon {
+        width: 30px;
+        height: 30px;
+        margin-right: 8px;
+        }
+
+.whatsapp-text {
+        font-size: 15px;
+        font-weight: bold;
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: all 0.4s ease;
+        }
+
+/* Hover Effect */
+.whatsapp-content:hover {
+        background-color: #1ebe5d;
+        transform: scale(1.07);
+        }
+
+.whatsapp-content:hover .whatsapp-text {
+        opacity: 1;
+        max-width: 150px;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-gray-800 font-inter">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                <span class="font-playfair text-2xl font-bold text-forest-green">Al Zahra</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Home</a>
+                <a href="about.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">About</a>
+                <a href="services.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="tel:+971555604136" class="hidden md:flex items-center space-x-2 text-forest-green hover:text-soft-gold transition-colors">
+                    <span>+971 55 560 4136</span>
+                </a>
+                <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-warm-cream to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h1 class="font-playfair text-5xl lg:text-6xl font-bold text-forest-green mb-6">
+                    Our Expert Services
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive landscaping solutions tailored for Dubai's unique climate and luxury lifestyle
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Categories Filter -->
+    <section class="py-8 bg-white sticky top-20 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="service-filter active px-6 py-2 rounded-full font-medium transition-all" data-filter="all">
+                    All Services
+                </button>
+                <button class="service-filter px-6 py-2 rounded-full font-medium transition-all" data-filter="design">
+                    Design & Planning
+                </button>
+                <button class="service-filter px-6 py-2 rounded-full font-medium transition-all" data-filter="construction">
+                    Construction & Installation
+                </button>
+                <button class="service-filter px-6 py-2 rounded-full font-medium transition-all" data-filter="maintenance">
+                    Maintenance & Care
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ WhatsApp Floating Chat Button -->
+<a href="https://wa.me/971555604136?text=Hello!%20I%20need%20more%20information%20about%20AL-Zahra%20Landscaping%20service." 
+   class="whatsapp-float" target="_blank">
+   <div class="whatsapp-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon">
+      <span class="whatsapp-text">Chat with us</span>
+   </div>
+</a>
+
+
+    <!-- Detailed Services -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="space-y-20">
+                
+                <!-- Villa Landscaping -->
+                <div class="service-detail" data-category="design construction" id="villa">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element">
+                            <img src="https://kimi-web-img.moonshot.cn/img/www.livingacre.com/6ec786af140bc3f291b3f37626902dad1f29a868.jpg" alt="Villa Landscaping" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Villa Landscaping</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Complete villa landscaping solutions that transform your outdoor space into a luxurious 
+                                extension of your home. We specialize in creating cohesive designs that complement 
+                                Dubai's architectural styles while thriving in the desert climate.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Hardscaping & Softscaping</h4>
+                                        <p class="text-gray-600">Premium materials for patios, walkways, and retaining walls combined with carefully selected plants.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Integrated Lighting Design</h4>
+                                        <p class="text-gray-600">Strategic lighting systems that enhance beauty and security while being energy-efficient.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Climate-Adapted Planting</h4>
+                                        <p class="text-gray-600">Native and drought-resistant species that thrive in Dubai's climate with minimal water requirements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Get Villa Landscaping Quote
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Garden Design -->
+                <div class="service-detail" data-category="design" id="garden">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element lg:order-2">
+                            <img src="https://kimi-web-img.moonshot.cn/img/avlandscaping.ae/7ee83dc01fb711af206238eaf1a07145b4ebac7b.jpeg" alt="Garden Design" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element lg:order-1">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Garden Design</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Custom garden design services that create unique outdoor spaces reflecting your personal 
+                                style and complementing your lifestyle. From concept to completion, we bring your 
+                                vision to life with expert craftsmanship.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Conceptual Design</h4>
+                                        <p class="text-gray-600">Detailed 3D renderings and master plans that visualize your dream garden before construction begins.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Plant Selection & Sourcing</h4>
+                                        <p class="text-gray-600">Expert selection of plants that thrive in Dubai's climate, sourced from premium nurseries worldwide.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Theme-Based Design</h4>
+                                        <p class="text-gray-600">Mediterranean, tropical, modern minimalist, or traditional Arabic garden styles tailored to your preference.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Design Your Garden
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lawn Care & Maintenance -->
+                <div class="service-detail" data-category="maintenance" id="maintenance">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element">
+                            <img src="https://kimi-web-img.moonshot.cn/img/res.cloudinary.com/95dbcb4dcc5ded4cc663f6cd26a411456340ebc2.jpg" alt="Lawn Care" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Lawn Care & Maintenance</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Professional lawn care and comprehensive maintenance programs designed to keep your 
+                                outdoor spaces pristine year-round. Our expert team ensures optimal plant health 
+                                and landscape beauty.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Regular Lawn Maintenance</h4>
+                                        <p class="text-gray-600">Professional mowing, edging, and trimming services to maintain perfect lawn appearance.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Fertilization & Pest Control</h4>
+                                        <p class="text-gray-600">Customized feeding programs and eco-friendly pest management for optimal plant health.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Seasonal Care Programs</h4>
+                                        <p class="text-gray-600">Comprehensive seasonal maintenance including aeration, overseeding, and winter preparation.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Start Maintenance Program
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Irrigation Systems -->
+                <div class="service-detail" data-category="construction" id="irrigation">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element lg:order-2">
+                            <img src="https://kimi-web-img.moonshot.cn/img/housefulofhandmade.com/8c16c70c84b768f599599e77b0e8c7ce43828406.jpg" alt="Irrigation System" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element lg:order-1">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Smart Irrigation Systems</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Advanced irrigation solutions that maximize water efficiency while ensuring optimal 
+                                plant health. Our smart systems adapt to weather conditions and soil moisture 
+                                levels for precise watering.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Smart Controller Systems</h4>
+                                        <p class="text-gray-600">Weather-based controllers that adjust watering schedules based on temperature, humidity, and rainfall.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Drip Irrigation Networks</h4>
+                                        <p class="text-gray-600">Precision drip systems that deliver water directly to plant roots, reducing waste and evaporation.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Soil Moisture Monitoring</h4>
+                                        <p class="text-gray-600">Advanced sensors that monitor soil conditions and trigger irrigation only when necessary.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Install Smart Irrigation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plant Trimming & Pruning -->
+                <div class="service-detail" data-category="maintenance" id="trimming">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element">
+                            <img src="https://kimi-web-img.moonshot.cn/img/palmtreetrimmingandmore.com/479013ee33405d7f30dd22c9f774ec5a9e99c0da.jpg" alt="Tree Trimming" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Plant Trimming & Pruning</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Expert pruning and trimming services that maintain plant health, enhance beauty, 
+                                and ensure safety. Our certified arborists understand the unique requirements 
+                                of Dubai's plant species.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Palm Tree Care</h4>
+                                        <p class="text-gray-600">Specialized pruning techniques for Dubai's iconic palm trees, ensuring health and aesthetic appeal.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Safety Pruning</h4>
+                                        <p class="text-gray-600">Removal of dead or dangerous branches to protect property and ensure pedestrian safety.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Aesthetic Shaping</h4>
+                                        <p class="text-gray-600">Artistic pruning techniques that enhance plant form and create stunning visual displays.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Schedule Tree Care
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outdoor Villa Construction -->
+                <div class="service-detail" data-category="construction" id="construction">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="reveal-element lg:order-2">
+                            <img src="https://kimi-web-img.moonshot.cn/img/i.pinimg.com/e44b377344eeec94a39bfa8ca9838ed36a288658.jpg" alt="Outdoor Construction" class="w-full rounded-2xl shadow-2xl">
+                        </div>
+                        
+                        <div class="reveal-element lg:order-1">
+                            <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Outdoor Villa Construction</h2>
+                            <p class="text-lg text-gray-600 mb-8">
+                                Custom outdoor construction services that extend your living space into the garden. 
+                                From elegant pergolas to fully equipped outdoor kitchens, we create functional 
+                                and beautiful outdoor living areas.
+                            </p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Custom Pergolas & Gazebos</h4>
+                                        <p class="text-gray-600">Beautiful shade structures designed to complement your villa's architecture and provide comfortable outdoor living.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Outdoor Kitchens</h4>
+                                        <p class="text-gray-600">Fully equipped outdoor cooking and dining areas with premium appliances and weather-resistant materials.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-6 h-6 bg-forest-green rounded-full flex items-center justify-center mt-1">
+                                        <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-forest-green mb-2">Water Features</h4>
+                                        <p class="text-gray-600">Custom fountains, ponds, and waterfalls that create tranquility and enhance the sensory experience of your garden.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <a href="contact.html" class="btn-primary text-white px-8 py-3 rounded-full font-medium inline-flex items-center">
+                                    Plan Outdoor Construction
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Service Timeline -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Our Project Process</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From initial consultation to project completion, we ensure excellence at every step
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-container">
+                    <div class="timeline-step active reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6 ml-4">
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">1. Initial Consultation</h3>
+                            <p class="text-gray-600 mb-3">Free on-site assessment and discussion of your vision, requirements, and budget.</p>
+                            <span class="text-sm text-forest-green font-medium">Duration: 1-2 hours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6 ml-4">
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">2. Design & Planning</h3>
+                            <p class="text-gray-600 mb-3">Detailed design development with 3D renderings, material selection, and project timeline.</p>
+                            <span class="text-sm text-forest-green font-medium">Duration: 1-2 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6 ml-4">
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">3. Material Procurement</h3>
+                            <p class="text-gray-600 mb-3">Sourcing and delivery of premium plants, materials, and equipment for your project.</p>
+                            <span class="text-sm text-forest-green font-medium">Duration: 1-2 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6 ml-4">
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">4. Installation & Construction</h3>
+                            <p class="text-gray-600 mb-3">Professional installation by our certified team with daily progress updates.</p>
+                            <span class="text-sm text-forest-green font-medium">Duration: 2-8 weeks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-step reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6 ml-4">
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">5. Final Walkthrough</h3>
+                            <p class="text-gray-600 mb-3">Comprehensive review and handover with maintenance instructions and warranty information.</p>
+                            <span class="text-sm text-forest-green font-medium">Duration: 1 day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plant & Material Selector -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Plant & Material Selector</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explore plants and materials perfect for Dubai's climate and add them to your project wishlist
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg sticky top-32">
+                        <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Categories</h3>
+                        <div class="space-y-2">
+                            <button class="plant-filter w-full text-left px-4 py-2 rounded-lg bg-forest-green text-white" data-filter="plants">
+                                🌿 Plants & Trees
+                            </button>
+                            <button class="plant-filter w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100" data-filter="materials">
+                                🧱 Hardscaping Materials
+                            </button>
+                            <button class="plant-filter w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100" data-filter="lighting">
+                                💡 Outdoor Lighting
+                            </button>
+                            <button class="plant-filter w-full text-left px-4 py-2 rounded-lg hover:bg-gray-100" data-filter="water">
+                                💧 Water Features
+                            </button>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-forest-green mb-3">Your Wishlist</h4>
+                            <div id="wishlist" class="space-y-2 min-h-[100px]">
+                                <p class="text-gray-500 text-sm">Add items to see them here</p>
+                            </div>
+                            <button id="clearWishlist" class="w-full mt-4 text-sm text-gray-500 hover:text-forest-green">
+                                Clear Wishlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="plantGrid">
+                        <!-- Plants will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-playfair text-4xl lg:text-5xl font-bold mb-6 reveal-element">
+                Ready to Transform Your Outdoor Space?
+            </h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto reveal-element">
+                Contact our experts today for a personalized consultation and detailed quote for your landscaping project
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-element">
+                <a href="contact.html" class="bg-white text-forest-green px-8 py-4 rounded-full font-medium text-lg hover:bg-warm-cream transition-colors">
+                    Get Free Quote
+                </a>
+                <a href="tel:+971555604136" class="border-2 border-white text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white hover:text-forest-green transition-colors">
+                    Call: +971 55 560 4136
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                        <span class="font-playfair text-2xl font-bold">Al Zahra</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Transforming Dubai's outdoor spaces into luxurious havens through expert landscaping and garden design.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html#villa" class="hover:text-white transition-colors">Villa Landscaping</a></li>
+                        <li><a href="services.html#garden" class="hover:text-white transition-colors">Garden Design</a></li>
+                        <li><a href="services.html#irrigation" class="hover:text-white transition-colors">Irrigation Systems</a></li>
+                        <li><a href="services.html#maintenance" class="hover:text-white transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Phone: +971 55 560 4136</p>
+                        <p>Email: info@alzahralandscaping.com</p>
+                        <p>Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Al Zahra Landscaping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Service filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.service-filter');
+            const serviceDetails = document.querySelectorAll('.service-detail');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-forest-green', 'text-white');
+                        btn.classList.add('bg-gray-100', 'text-gray-600');
+                    });
+                    this.classList.add('active', 'bg-forest-green', 'text-white');
+                    this.classList.remove('bg-gray-100', 'text-gray-600');
+                    
+                    // Filter services
+                    serviceDetails.forEach(service => {
+                        if (filter === 'all' || service.getAttribute('data-category').includes(filter)) {
+                            service.style.display = 'block';
+                            anime({
+                                targets: service,
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 500,
+                                easing: 'easeOutCubic'
+                            });
+                        } else {
+                            anime({
+                                targets: service,
+                                opacity: [1, 0],
+                                translateY: [0, -20],
+                                duration: 300,
+                                easing: 'easeInCubic',
+                                complete: () => {
+                                    service.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+        });
+        
+        // Plant selector functionality
+        const plantData = {
+            plants: [
+                { name: 'Date Palm', image: '🌴', climate: 'Desert', maintenance: 'Low', price: 'AED 450' },
+                { name: 'Bougainvillea', image: '🌺', climate: 'Tropical', maintenance: 'Medium', price: 'AED 180' },
+                { name: 'Olive Tree', image: '🌿', climate: 'Mediterranean', maintenance: 'Low', price: 'AED 650' },
+                { name: 'Desert Rose', image: '🌹', climate: 'Desert', maintenance: 'Low', price: 'AED 120' },
+                { name: 'Frangipani', image: '🌸', climate: 'Tropical', maintenance: 'Medium', price: 'AED 280' },
+                { name: 'Lavender', image: '🪻', climate: 'Mediterranean', maintenance: 'Low', price: 'AED 85' }
+            ],
+            materials: [
+                { name: 'Travertine Stone', image: '🪨', type: 'Natural', durability: 'High', price: 'AED 120/sqm' },
+                { name: 'Composite Decking', image: '🏗️', type: 'Synthetic', durability: 'High', price: 'AED 180/sqm' },
+                { name: 'Natural Stone', image: '🏔️', type: 'Natural', durability: 'Very High', price: 'AED 200/sqm' }
+            ],
+            lighting: [
+                { name: 'LED Spotlights', image: '💡', type: 'LED', efficiency: 'Very High', price: 'AED 250' },
+                { name: 'Solar Path Lights', image: '🌞', type: 'Solar', efficiency: 'High', price: 'AED 150' },
+                { name: 'Underwater Lights', image: '🔦', type: 'LED', efficiency: 'High', price: 'AED 350' }
+            ],
+            water: [
+                { name: 'Modern Fountain', image: '⛲', style: 'Contemporary', size: 'Medium', price: 'AED 3,500' },
+                { name: 'Koi Pond', image: '🐟', style: 'Traditional', size: 'Large', price: 'AED 8,000' },
+                { name: 'Water Wall', image: '🌊', style: 'Modern', size: 'Custom', price: 'AED 5,500' }
+            ]
+        };
+        
+        let wishlist = [];
+        
+        function renderPlants(category = 'plants') {
+            const grid = document.getElementById('plantGrid');
+            const items = plantData[category] || [];
+            
+            grid.innerHTML = items.map(item => `
+                <div class="plant-card bg-white rounded-lg p-4 shadow-lg border-2 border-transparent" 
+                     onclick="toggleWishlist('${category}', '${item.name}')">
+                    <div class="text-4xl mb-3 text-center">${item.image}</div>
+                    <h4 class="font-semibold text-forest-green mb-2">${item.name}</h4>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        ${Object.entries(item).filter(([key]) => !['name', 'image', 'price'].includes(key))
+                            .map(([key, value]) => `<div><span class="capitalize">${key}:</span> ${value}</div>`).join('')}
+                    </div>
+                    <div class="mt-3 pt-3 border-t border-gray-200">
+                        <span class="font-bold text-forest-green">${item.price}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleWishlist(category, name) {
+            const item = `${category}:${name}`;
+            const index = wishlist.indexOf(item);
+            
+            if (index > -1) {
+                wishlist.splice(index, 1);
+            } else {
+                wishlist.push(item);
+            }
+            
+            updateWishlist();
+            updatePlantCards();
+        }
+        
+        function updateWishlist() {
+            const wishlistEl = document.getElementById('wishlist');
+            if (wishlist.length === 0) {
+                wishlistEl.innerHTML = '<p class="text-gray-500 text-sm">Add items to see them here</p>';
+            } else {
+                wishlistEl.innerHTML = wishlist.map(item => {
+                    const [category, name] = item.split(':');
+                    return `<div class="text-sm text-forest-green bg-forest-green/10 px-2 py-1 rounded">${name}</div>`;
+                }).join('');
+            }
+        }
+        
+        function updatePlantCards() {
+            document.querySelectorAll('.plant-card').forEach(card => {
+                const name = card.querySelector('h4').textContent;
+                const isSelected = wishlist.some(item => item.endsWith(`:${name}`));
+                
+                if (isSelected) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+            });
+        }
+        
+        // Initialize plant selector
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPlants('plants');
+            
+            document.querySelectorAll('.plant-filter').forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    document.querySelectorAll('.plant-filter').forEach(btn => {
+                        btn.classList.remove('bg-forest-green', 'text-white');
+                        btn.classList.add('hover:bg-gray-100');
+                    });
+                    this.classList.add('bg-forest-green', 'text-white');
+                    
+                    renderPlants(filter);
+                });
+            });
+            
+            document.getElementById('clearWishlist').addEventListener('click', function() {
+                wishlist = [];
+                updateWishlist();
+                updatePlantCards();
+            });
+        });
+    </script>
+</body>
+</html>

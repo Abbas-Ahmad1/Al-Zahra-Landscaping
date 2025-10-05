@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Al Zahra Landscaping | Dubai's Premier Landscaping Company</title>
+    <meta name="description" content="Learn about Al Zahra Landscaping's story, mission, and expert team. Dubai's leading landscaping company with certified professionals and premium services.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#1a5632',
+                        'sand-beige': '#e0d2b4',
+                        'sage-green': '#7a8471',
+                        'warm-cream': '#f5f2e8',
+                        'soft-gold': '#d4af37'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'crimson': ['Crimson Text', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(245, 242, 232, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-nav.scrolled {
+            background: rgba(26, 86, 50, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5632 0%, #7a8471 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #1a5632 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 86, 50, 0.3);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background: #1a5632;
+            border-radius: 50%;
+            border: 3px solid #f5f2e8;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(to bottom, #1a5632, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .team-card {
+            transition: all 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 86, 50, 0.15);
+        }
+        
+        .value-card {
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(26, 86, 50, 0.1);
+        }
+
+        /* WhatsApp button */
+        
+.whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        text-decoration: none;
+        z-index: 1000;
+        }
+
+.whatsapp-content {
+        display: flex;
+        align-items: center;
+        background-color: #25D366;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 18px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        font-family: Arial, sans-serif;
+        }
+
+.whatsapp-icon {
+        width: 30px;
+        height: 30px;
+        margin-right: 8px;
+        }
+
+.whatsapp-text {
+        font-size: 15px;
+        font-weight: bold;
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: all 0.4s ease;
+        }
+
+/* Hover Effect */
+.whatsapp-content:hover {
+        background-color: #1ebe5d;
+        transform: scale(1.07);
+        }
+
+.whatsapp-content:hover .whatsapp-text {
+        opacity: 1;
+        max-width: 150px;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-gray-800 font-inter">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                <span class="font-playfair text-2xl font-bold text-forest-green">Al Zahra</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Home</a>
+                <a href="about.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">About</a>
+                <a href="services.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="tel:+971555604136" class="hidden md:flex items-center space-x-2 text-forest-green hover:text-soft-gold transition-colors">
+                    <span>+971 55 560 4136</span>
+                </a>
+                <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-warm-cream to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h1 class="font-playfair text-5xl lg:text-6xl font-bold text-forest-green mb-6">
+                    About Al Zahra Landscaping
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Dubai's premier landscaping company, transforming outdoor spaces into luxurious havens 
+                    through expertise, innovation, and a deep understanding of the desert climate.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ✅ WhatsApp Floating Chat Button -->
+<a href="https://wa.me/971555604136?text=Hello!%20I%20need%20more%20information%20about%20AL-Zahra%20Landscaping%20service." 
+   class="whatsapp-float" target="_blank">
+   <div class="whatsapp-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon">
+      <span class="whatsapp-text">Chat with us</span>
+   </div>
+</a>
+
+    <!-- Company Story -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal-element">
+                    <img src="resources/team-photo.jpg" alt="Al Zahra Team" class="w-full rounded-2xl shadow-2xl">
+                </div>
+                
+                <div class="reveal-element">
+                    <h2 class="font-playfair text-4xl font-bold text-forest-green mb-8">Our Story</h2>
+                    <div class="space-y-6 text-lg text-gray-600">
+                        <p>
+                            Founded in 2015, Al Zahra Landscaping emerged from a vision to transform Dubai's 
+                            outdoor spaces into sustainable, luxurious environments that reflect the city's 
+                            commitment to innovation and beauty.
+                        </p>
+                        <p>
+                            Our founder, Inayat Ullah, brought over 15 years of international landscaping 
+                            experience to Dubai, recognizing the unique challenges and opportunities presented 
+                            by the desert climate. What started as a small team of passionate landscapers has 
+                            grown into Dubai's most trusted landscaping company.
+                        </p>
+                        <p>
+                            Today, we serve hundreds of satisfied clients across Emirates Hills, Palm Jumeirah, 
+                            Arabian Ranches, and other prestigious communities, creating outdoor masterpieces 
+                            that enhance property values and improve quality of life.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-forest-green mb-4">Our Mission</h3>
+                    <p class="text-gray-600">
+                        To create sustainable, beautiful, and functional outdoor environments that complement 
+                        the luxury of Dubai living while respecting the natural desert ecosystem and 
+                        conserving precious water resources.
+                    </p>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-forest-green mb-4">Our Vision</h3>
+                    <p class="text-gray-600">
+                        To be recognized as the leading sustainable landscaping company in Dubai, setting 
+                        new standards for eco-friendly design while creating outdoor spaces that inspire 
+                        and delight for generations to come.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Our Journey</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From humble beginnings to becoming Dubai's premier landscaping company
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-12">
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">Company Founded</h3>
+                                <span class="text-forest-green font-medium">2015</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Al Zahra Landscaping was established with a vision to transform Dubai's outdoor spaces. 
+                                Started with a small team of 5 passionate landscapers and our first office in Al Quoz.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">First Major Project</h3>
+                                <span class="text-forest-green font-medium">2016</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Completed our first major villa landscaping project in Emirates Hills, setting the 
+                                standard for luxury outdoor design and earning our first industry recognition.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">Team Expansion</h3>
+                                <span class="text-forest-green font-medium">2018</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Expanded our team to 25 professionals including landscape architects, horticulturists, 
+                                and irrigation specialists. Opened our design center in Dubai Design District.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">Sustainability Initiative</h3>
+                                <span class="text-forest-green font-medium">2020</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Launched our sustainability program focusing on water-efficient irrigation systems 
+                                and native plant landscaping. Became certified in sustainable landscaping practices.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">Industry Recognition</h3>
+                                <span class="text-forest-green font-medium">2022</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Received Dubai's Best Landscaping Company award and completed over 500 successful 
+                                projects across the city's most prestigious communities.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item reveal-element">
+                        <div class="bg-warm-cream rounded-lg p-6">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                                <h3 class="font-playfair text-xl font-bold text-forest-green">Present Day</h3>
+                                <span class="text-forest-green font-medium">2024</span>
+                            </div>
+                            <p class="text-gray-600">
+                                Continuing to lead Dubai's landscaping industry with over 50 team members, 
+                                800+ completed projects, and a commitment to sustainable luxury outdoor design.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Our Core Values</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    The principles that guide everything we do and define our commitment to excellence
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Quality</h3>
+                    <p class="text-gray-600 text-sm">
+                        Uncompromising standards in every project, using premium materials and proven techniques
+                    </p>
+                </div>
+                
+                <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.477.859h4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Creativity</h3>
+                    <p class="text-gray-600 text-sm">
+                        Innovative design solutions that blend beauty with functionality and sustainability
+                    </p>
+                </div>
+                
+                <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Customer Satisfaction</h3>
+                    <p class="text-gray-600 text-sm">
+                        Putting our clients first with personalized service and ongoing support
+                    </p>
+                </div>
+                
+                <div class="value-card bg-white rounded-2xl p-8 text-center shadow-lg reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Sustainability</h3>
+                    <p class="text-gray-600 text-sm">
+                        Committed to environmentally responsible practices and water conservation
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Meet Our Expert Team</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Passionate professionals dedicated to creating exceptional outdoor spaces
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">IU</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">Inayat Ullah</h3>
+                    <p class="text-forest-green font-medium mb-4">Founder & CEO</p>
+                    <p class="text-gray-600 text-sm">
+                        15+ years of international landscaping experience with a passion for sustainable design.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">SM</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">Sarah Mitchell</h3>
+                    <p class="text-forest-green font-medium mb-4">Lead Landscape Architect</p>
+                    <p class="text-gray-600 text-sm">
+                        Specialist in luxury villa design with expertise in Dubai's climate-adapted landscaping.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">RK</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">Rajesh Kumar</h3>
+                    <p class="text-forest-green font-medium mb-4">Irrigation Specialist</p>
+                    <p class="text-gray-600 text-sm">
+                        Expert in smart irrigation systems and water conservation technologies for desert climates.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">LF</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">Lisa Fernandez</h3>
+                    <p class="text-forest-green font-medium mb-4">Project Manager</p>
+                    <p class="text-gray-600 text-sm">
+                        Ensures every project is delivered on time and exceeds client expectations.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">MK</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">Mohammed Khalil</h3>
+                    <p class="text-forest-green font-medium mb-4">Head of Maintenance</p>
+                    <p class="text-gray-600 text-sm">
+                        Oversees ongoing landscape maintenance programs and plant health management.
+                    </p>
+                </div>
+                
+                <div class="team-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-24 h-24 bg-forest-green/20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-forest-green">JC</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">James Chen</h3>
+                    <p class="text-forest-green font-medium mb-4">Construction Supervisor</p>
+                    <p class="text-gray-600 text-sm">
+                        Specializes in outdoor construction including pergolas, water features, and hardscaping.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-playfair text-4xl lg:text-5xl font-bold mb-6 reveal-element">
+                Ready to Work with Dubai's Best?
+            </h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto reveal-element">
+                Let our expert team transform your outdoor space into a luxurious haven that reflects 
+                your style and enhances your property value.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-element">
+                <a href="contact.html" class="bg-white text-forest-green px-8 py-4 rounded-full font-medium text-lg hover:bg-warm-cream transition-colors">
+                    Start Your Project
+                </a>
+                <a href="portfolio.html" class="border-2 border-white text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white hover:text-forest-green transition-colors">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                        <span class="font-playfair text-2xl font-bold">Al Zahra</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Transforming Dubai's outdoor spaces into luxurious havens through expert landscaping and garden design.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Villa Landscaping</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Garden Design</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Irrigation Systems</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Phone: +971 55 560 4136</p>
+                        <p>Email: info@alzahralandscaping.com</p>
+                        <p>Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Al Zahra Landscaping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

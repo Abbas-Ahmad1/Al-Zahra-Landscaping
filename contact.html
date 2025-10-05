@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Al-Zahra Landscaping | Get a Free Quote in Dubai</title>
+    <meta name="description" content="Contact Al Zahra Landscaping for expert landscaping services in Dubai. Free consultation and quote. Call +971 55 560 4136 or email info@alzahralandscaping.com">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#1a5632',
+                        'sand-beige': '#e0d2b4',
+                        'sage-green': '#7a8471',
+                        'warm-cream': '#f5f2e8',
+                        'soft-gold': '#d4af37'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'crimson': ['Crimson Text', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(245, 242, 232, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-nav.scrolled {
+            background: rgba(26, 86, 50, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5632 0%, #7a8471 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #1a5632 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 86, 50, 0.3);
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(26, 86, 50, 0.15);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #1a5632;
+            box-shadow: 0 0 0 3px rgba(26, 86, 50, 0.1);
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-content {
+            max-height: 200px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        .map-container {
+            background: linear-gradient(135deg, #1a5632 0%, #7a8471 100%);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        /* WhatsApp button */
+        
+.whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        text-decoration: none;
+        z-index: 1000;
+        }
+
+.whatsapp-content {
+        display: flex;
+        align-items: center;
+        background-color: #25D366;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 18px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        font-family: Arial, sans-serif;
+        }
+
+.whatsapp-icon {
+        width: 30px;
+        height: 30px;
+        margin-right: 8px;
+        }
+
+.whatsapp-text {
+        font-size: 15px;
+        font-weight: bold;
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: all 0.4s ease;
+        }
+
+/* Hover Effect */
+.whatsapp-content:hover {
+        background-color: #1ebe5d;
+        transform: scale(1.07);
+        }
+
+.whatsapp-content:hover .whatsapp-text {
+        opacity: 1;
+        max-width: 150px;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-gray-800 font-inter">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                <span class="font-playfair text-2xl font-bold text-forest-green">Al Zahra</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Home</a>
+                <a href="about.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">About</a>
+                <a href="services.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="tel:+971555604136" class="hidden md:flex items-center space-x-2 text-forest-green hover:text-soft-gold transition-colors">
+                    <span>+971 55 560 4136</span>
+                </a>
+                <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-warm-cream to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h1 class="font-playfair text-5xl lg:text-6xl font-bold text-forest-green mb-6">
+                    Contact Us
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Ready to transform your outdoor space? Get in touch with our expert team for a free consultation and quote.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✅ WhatsApp Floating Chat Button -->
+<a href="https://wa.me/971555604136?text=Hello!%20I%20need%20more%20information%20about%20AL-Zahra%20Landscaping%20service." 
+   class="whatsapp-float" target="_blank">
+   <div class="whatsapp-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon">
+      <span class="whatsapp-text">Chat with us</span>
+   </div>
+</a>
+
+
+    <!-- Contact Information Cards -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="contact-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Phone</h3>
+                    <p class="text-gray-600 mb-4">For urgent inquiries and immediate assistance</p>
+                    <a href="tel:+971555604136" class="text-forest-green font-bold text-lg hover:text-soft-gold transition-colors">
+                        +971 55 560 4136
+                    </a>
+                </div>
+                
+                <div class="contact-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Email</h3>
+                    <p class="text-gray-600 mb-4">Send us your project details and requirements</p>
+                    <a href="mailto:info@alzahralandscaping.com" class="text-forest-green font-bold text-lg hover:text-soft-gold transition-colors">
+                        info@alzahralandscaping.com
+                    </a>
+                </div>
+                
+                <div class="contact-card bg-warm-cream rounded-2xl p-8 text-center reveal-element">
+                    <div class="w-16 h-16 bg-forest-green/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-forest-green" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Location</h3>
+                    <p class="text-gray-600 mb-4">Serving all communities across Dubai</p>
+                    <p class="text-forest-green font-bold text-lg">
+                        Dubai, UAE
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form and Map -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div class="reveal-element">
+                    <h2 class="font-playfair text-3xl font-bold text-forest-green mb-8">Get Your Free Quote</h2>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Your full Name *</label>
+                                <input type="text" name="firstName" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                <input type="text" name="lastName" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" name="email" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Property Type</label>
+                                <select name="propertyType" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="">Select Property Type</option>
+                                    <option value="villa">Villa</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="hotel">Hotel/Resort</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Area Size (sqm)</label>
+                                <input type="number" name="areaSize" placeholder="e.g., 500" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Services Needed</label>
+                            <div class="grid md:grid-cols-2 gap-3 mt-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="villa-landscaping" class="rounded text-forest-green">
+                                    <span class="text-sm">Villa Landscaping</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="garden-design" class="rounded text-forest-green">
+                                    <span class="text-sm">Garden Design</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="lawn-care" class="rounded text-forest-green">
+                                    <span class="text-sm">Lawn Care & Maintenance</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="irrigation" class="rounded text-forest-green">
+                                    <span class="text-sm">Irrigation Systems</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="tree-trimming" class="rounded text-forest-green">
+                                    <span class="text-sm">Plant Trimming & Pruning</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="services" value="outdoor-construction" class="rounded text-forest-green">
+                                    <span class="text-sm">Outdoor Construction</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Description *</label>
+                            <textarea name="description" required rows="4" placeholder="Tell us about your project, vision, and any specific requirements..." class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none resize-none"></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Contact Method</label>
+                            <div class="flex space-x-6 mt-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="contactMethod" value="phone" class="text-forest-green">
+                                    <span class="text-sm">Phone Call</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="contactMethod" value="email" class="text-forest-green">
+                                    <span class="text-sm">Email</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="contactMethod" value="whatsapp" class="text-forest-green">
+                                    <span class="text-sm">WhatsApp</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <button type="submit" class="btn-primary w-full text-white py-4 rounded-lg font-medium text-lg">
+                                Send Message & Get Free Quote
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Map and Business Info -->
+                <div class="reveal-element">
+                    <h2 class="font-playfair text-3xl font-bold text-forest-green mb-8">Our Location</h2>
+                    
+                    <!-- Map Placeholder -->
+                    <div class="map-container h-64 mb-8 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <h3 class="text-xl font-bold mb-2">Serving All of Dubai</h3>
+                            <p>From Downtown to Palm Jumeirah, Emirates Hills to Arabian Ranches</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Business Hours</h3>
+                            <div class="space-y-2 text-gray-600">
+                                <div class="flex justify-between">
+                                    <span>Sunday - Thursday</span>
+                                    <span>8:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Saturday</span>
+                                    <span>8:00 AM - 12:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Friday</span>
+                                    <span>Closed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Emergency Contact</h3>
+                            <p class="text-gray-600 mb-2">For urgent landscaping emergencies:</p>
+                            <a href="tel:+971555604136" class="text-forest-green font-bold text-lg hover:text-soft-gold transition-colors">
+                                +971 55 560 4136
+                            </a>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-playfair text-xl font-bold text-forest-green mb-4">Follow Us</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-forest-green/10 rounded-full flex items-center justify-center hover:bg-forest-green hover:text-white transition-colors">
+                                    <span class="text-sm font-bold">f</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-forest-green/10 rounded-full flex items-center justify-center hover:bg-forest-green hover:text-white transition-colors">
+                                    <span class="text-sm font-bold">in</span>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-forest-green/10 rounded-full flex items-center justify-center hover:bg-forest-green hover:text-white transition-colors">
+                                    <span class="text-sm font-bold">ig</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">
+                    Common questions about our landscaping services in Dubai
+                </p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">How much does landscaping cost in Dubai?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            Landscaping costs in Dubai vary depending on project size, complexity, and materials. 
+                            Basic villa landscaping starts from AED 15,000, while comprehensive projects can range 
+                            from AED 50,000 to AED 200,000+. We offer free consultations to provide accurate quotes 
+                            based on your specific requirements.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">What plants work best in Dubai's climate?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            We specialize in drought-resistant and native plants that thrive in Dubai's desert climate. 
+                            Popular choices include Date Palms, Bougainvillea, Desert Roses, Olive Trees, and various 
+                            succulents. Our experts will recommend the best plants for your specific location and preferences.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">How long does a typical landscaping project take?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            Project timelines vary based on scope and complexity. Small garden designs may take 2-4 weeks, 
+                            while comprehensive villa landscaping can take 6-12 weeks. We provide detailed timelines 
+                            during the consultation phase and keep you updated throughout the project.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">Do you provide maintenance services?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes, we offer comprehensive maintenance programs tailored to your landscape's needs. 
+                            Services include regular lawn care, plant trimming, irrigation system maintenance, 
+                            pest control, and seasonal adjustments. Monthly maintenance packages start from AED 1,500.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">Are you licensed and insured?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            Yes, Al Zahra Landscaping is fully licensed by Dubai Municipality and carries comprehensive 
+                            insurance. Our team includes certified landscape architects, horticulturists, and irrigation 
+ specialists. We comply with all local regulations and safety standards.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="faq-item bg-warm-cream rounded-lg reveal-element">
+                    <button class="w-full text-left p-6 focus:outline-none" onclick="toggleFAQ(this)">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-playfair text-lg font-bold text-forest-green">What areas in Dubai do you serve?</h3>
+                            <span class="faq-icon text-2xl text-forest-green">+</span>
+                        </div>
+                    </button>
+                    <div class="faq-content px-6 pb-6">
+                        <p class="text-gray-600">
+                            We serve all communities across Dubai including Emirates Hills, Palm Jumeirah, Arabian Ranches, 
+                            Jumeirah Golf Estates, Al Barari, Dubai Hills Estate, Victory Heights, The Lakes, and many more. 
+                            Contact us to confirm service availability in your area.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-playfair text-4xl lg:text-5xl font-bold mb-6 reveal-element">
+                Ready to Start Your Landscaping Project?
+            </h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto reveal-element">
+                Don't wait to create the outdoor space of your dreams. Contact our expert team today for a free consultation and quote.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-element">
+                <a href="tel:+971555604136" class="bg-white text-forest-green px-8 py-4 rounded-full font-medium text-lg hover:bg-warm-cream transition-colors">
+                    Call Now: +971 55 560 4136
+                </a>
+                <a href="mailto:info@alzahralandscaping.com" target="_blank" class="border-2 border-white text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white hover:text-forest-green transition-colors">
+                    Email Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                        <span class="font-playfair text-2xl font-bold">Al Zahra</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Transforming Dubai's outdoor spaces into luxurious havens through expert landscaping and garden design.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Villa Landscaping</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Garden Design</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Irrigation Systems</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Phone: +971 55 560 4136</p>
+                        <p>Email: info@alzahralandscaping.com</p>
+                        <p>Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Al-Zahra Landscaping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Contact form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData.entries());
+                
+                // Get selected services
+                const selectedServices = Array.from(document.querySelectorAll('input[name="services"]:checked'))
+                    .map(cb => cb.value);
+                data.services = selectedServices;
+                
+                // Get preferred contact method
+                const contactMethod = document.querySelector('input[name="contactMethod"]:checked');
+                data.contactMethod = contactMethod ? contactMethod.value : '';
+                
+                // Basic validation
+                if (!data.firstName || !data.lastName || !data.phone || !data.email || !data.description) {
+                    showNotification('Please fill in all required fields.', 'error');
+                    return;
+                }
+                
+                // Simulate form submission
+                const submitButton = this.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                submitButton.textContent = 'Sending...';
+                submitButton.disabled = true;
+                
+                setTimeout(() => {
+                    showNotification('Thank you for your message! We\'ll get back to you within 24 hours.', 'success');
+                    contactForm.reset();
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }, 2000);
+            });
+        });
+        
+        // FAQ functionality
+        function toggleFAQ(button) {
+            const faqItem = button.parentElement;
+            const icon = button.querySelector('.faq-icon');
+            const content = faqItem.querySelector('.faq-content');
+            
+            // Close other FAQ items
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ item
+            faqItem.classList.toggle('active');
+            icon.textContent = faqItem.classList.contains('active') ? '×' : '+';
+        }
+        
+        // Initialize reveal animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const revealElements = document.querySelectorAll('.reveal-element');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

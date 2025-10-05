@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Al Zahra Landscaping | Dubai Landscaping Projects Gallery</title>
+    <meta name="description" content="Explore our portfolio of stunning landscaping projects across Dubai's most prestigious properties. Villa landscaping, garden design, and outdoor construction examples.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#1a5632',
+                        'sand-beige': '#e0d2b4',
+                        'sage-green': '#7a8471',
+                        'warm-cream': '#f5f2e8',
+                        'soft-gold': '#d4af37'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'crimson': ['Crimson Text', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-nav {
+            backdrop-filter: blur(10px);
+            background: rgba(245, 242, 232, 0.9);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-nav.scrolled {
+            background: rgba(26, 86, 50, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5632 0%, #7a8471 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #1a5632 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 86, 50, 0.3);
+        }
+        
+        .portfolio-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-filter.active {
+            background: #1a5632;
+            color: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .portfolio-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(26, 86, 50, 0.15);
+        }
+        
+        .portfolio-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1a5632;
+        }
+        
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+        }
+        /* WhatsApp button */
+        
+.whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        text-decoration: none;
+        z-index: 1000;
+        }
+
+.whatsapp-content {
+        display: flex;
+        align-items: center;
+        background-color: #25D366;
+        color: white;
+        border-radius: 50px;
+        padding: 10px 18px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        font-family: Arial, sans-serif;
+        }
+
+.whatsapp-icon {
+        width: 30px;
+        height: 30px;
+        margin-right: 8px;
+        }
+
+.whatsapp-text {
+        font-size: 15px;
+        font-weight: bold;
+        opacity: 0;
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: all 0.4s ease;
+        }
+
+/* Hover Effect */
+.whatsapp-content:hover {
+        background-color: #1ebe5d;
+        transform: scale(1.07);
+        }
+
+.whatsapp-content:hover .whatsapp-text {
+        opacity: 1;
+        max-width: 150px;
+        }
+    </style>
+</head>
+<body class="bg-warm-cream text-gray-800 font-inter">
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                <span class="font-playfair text-2xl font-bold text-forest-green">Al Zahra</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Home</a>
+                <a href="about.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">About</a>
+                <a href="services.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Services</a>
+                <a href="portfolio.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Portfolio</a>
+                <a href="contact.html" class="text-forest-green hover:text-soft-gold transition-colors font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="tel:+971555604136" class="hidden md:flex items-center space-x-2 text-forest-green hover:text-soft-gold transition-colors">
+                    <span>+971 55 560 4136</span>
+                </a>
+                <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-b from-warm-cream to-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h1 class="font-playfair text-5xl lg:text-6xl font-bold text-forest-green mb-6">
+                    Our Portfolio
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explore our collection of stunning landscaping projects across Dubai's most prestigious properties
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ✅ WhatsApp Floating Chat Button -->
+<a href="https://wa.me/971555604136?text=Hello!%20I%20need%20more%20information%20about%20AL-Zahra%20Landscaping%20service." 
+   class="whatsapp-float" target="_blank">
+   <div class="whatsapp-content">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+           alt="WhatsApp" class="whatsapp-icon">
+      <span class="whatsapp-text">Chat with us</span>
+   </div>
+</a>
+
+    <!-- Portfolio Statistics -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="reveal-element">
+                    <div class="stats-counter" data-target="850">0</div>
+                    <p class="text-gray-600 font-medium">Projects Completed</p>
+                </div>
+                <div class="reveal-element">
+                    <div class="stats-counter" data-target="95">0</div>
+                    <p class="text-gray-600 font-medium">% Client Satisfaction</p>
+                </div>
+                <div class="reveal-element">
+                    <div class="stats-counter" data-target="50">0</div>
+                    <p class="text-gray-600 font-medium">Team Members</p>
+                </div>
+                <div class="reveal-element">
+                    <div class="stats-counter" data-target="9">0</div>
+                    <p class="text-gray-600 font-medium">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Filters -->
+    <section class="py-8 bg-white sticky top-20 z-40 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="portfolio-filter active px-6 py-2 rounded-full font-medium transition-all" data-filter="all">
+                    All Projects
+                </button>
+                <button class="portfolio-filter px-6 py-2 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-forest-green hover:text-white transition-all" data-filter="villa">
+                    Villa Landscaping
+                </button>
+                <button class="portfolio-filter px-6 py-2 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-forest-green hover:text-white transition-all" data-filter="garden">
+                    Garden Design
+                </button>
+                <button class="portfolio-filter px-6 py-2 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-forest-green hover:text-white transition-all" data-filter="construction">
+                    Outdoor Construction
+                </button>
+                <button class="portfolio-filter px-6 py-2 rounded-full font-medium bg-gray-100 text-gray-600 hover:bg-forest-green hover:text-white transition-all" data-filter="commercial">
+                    Commercial Projects
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="masonry-grid" id="portfolioGrid">
+                <!-- Portfolio items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Carousel -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">Featured Projects</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our most prestigious and innovative landscaping projects
+                </p>
+            </div>
+            
+            <div class="splide reveal-element" id="featuredCarousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/www.livingacre.com/6ec786af140bc3f291b3f37626902dad1f29a868.jpg" alt="Emirates Hills Villa" class="w-full h-80 object-cover">
+                                <div class="p-8">
+                                    <h3 class="font-playfair text-2xl font-bold text-forest-green mb-4">Emirates Hills Luxury Villa</h3>
+                                    <p class="text-gray-600 mb-6">Complete landscape transformation featuring modern design elements, sustainable planting, and smart irrigation systems.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-forest-green font-medium">Villa Landscaping</span>
+                                        <span class="text-gray-500">2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/avlandscaping.ae/7ee83dc01fb711af206238eaf1a07145b4ebac7b.jpeg" alt="Palm Jumeirah Garden" class="w-full h-80 object-cover">
+                                <div class="p-8">
+                                    <h3 class="font-playfair text-2xl font-bold text-forest-green mb-4">Palm Jumeirah Tropical Garden</h3>
+                                    <p class="text-gray-600 mb-6">Tropical-inspired garden design with water features, outdoor living spaces, and climate-adapted plantings.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-forest-green font-medium">Garden Design</span>
+                                        <span class="text-gray-500">2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                                <img src="https://kimi-web-img.moonshot.cn/img/i.pinimg.com/e44b377344eeec94a39bfa8ca9838ed36a288658.jpg" alt="Arabian Ranches Oasis" class="w-full h-80 object-cover">
+                                <div class="p-8">
+                                    <h3 class="font-playfair text-2xl font-bold text-forest-green mb-4">Arabian Ranches Outdoor Oasis</h3>
+                                    <p class="text-gray-600 mb-6">Comprehensive outdoor construction including pergola, outdoor kitchen, and entertainment areas.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-forest-green font-medium">Outdoor Construction</span>
+                                        <span class="text-gray-500">2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials -->
+    <section class="py-20 bg-gradient-to-b from-white to-warm-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal-element">
+                <h2 class="font-playfair text-4xl font-bold text-forest-green mb-6">What Our Clients Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Hear from satisfied clients across Dubai's most prestigious communities
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal-element">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-forest-green/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-forest-green font-bold">MK</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-forest-green">Mohammed Al-Ketbi</h4>
+                            <p class="text-gray-600 text-sm">Emirates Hills</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Al Zahra transformed our villa's outdoor space beyond our expectations. The attention to detail 
+                        and quality of work is exceptional. Our garden has become the envy of our neighbors."
+                    </p>
+                    <div class="flex text-soft-gold mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal-element">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-forest-green/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-forest-green font-bold">AS</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-forest-green">Aisha Al-Suwaidi</h4>
+                            <p class="text-gray-600 text-sm">Palm Jumeirah</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Professional, reliable, and creative. They designed a beautiful tropical garden that thrives 
+                        in Dubai's climate. The smart irrigation system has saved us significant water costs."
+                    </p>
+                    <div class="flex text-soft-gold mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg reveal-element">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-forest-green/20 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-forest-green font-bold">RH</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-forest-green">Rashid Al-Hashimi</h4>
+                            <p class="text-gray-600 text-sm">Arabian Ranches</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">
+                        "Outstanding outdoor construction work. The pergola and outdoor kitchen they built are 
+                        perfect for entertaining. Quality craftsmanship and excellent project management."
+                    </p>
+                    <div class="flex text-soft-gold mt-4">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-forest-green text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="font-playfair text-4xl lg:text-5xl font-bold mb-6 reveal-element">
+                Ready to Create Your Dream Garden?
+            </h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto reveal-element">
+                Join hundreds of satisfied clients across Dubai. Let's discuss your landscaping project today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal-element">
+                <a href="contact.html" class="bg-white text-forest-green px-8 py-4 rounded-full font-medium text-lg hover:bg-warm-cream transition-colors">
+                    Start Your Project
+                </a>
+                <a href="tel:+971555604136" class="border-2 border-white text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-white hover:text-forest-green transition-colors">
+                    Call: +971 55 560 4136
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img id="lightboxImage" src="" alt="">
+            <div class="text-white text-center mt-4">
+                <h3 id="lightboxTitle" class="text-xl font-bold mb-2"></h3>
+                <p id="lightboxDescription" class="text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="resources/company-logo.png" alt="Al Zahra Landscaping" class="h-10 w-auto">
+                        <span class="font-playfair text-2xl font-bold">Al Zahra</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Transforming Dubai's outdoor spaces into luxurious havens through expert landscaping and garden design.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="services.html" class="hover:text-white transition-colors">Villa Landscaping</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Garden Design</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Irrigation Systems</a></li>
+                        <li><a href="services.html" class="hover:text-white transition-colors">Maintenance</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="portfolio.html" class="hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-playfair text-lg font-bold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Phone: +971 55 560 4136</p>
+                        <p>Email: info@alzahralandscaping.com</p>
+                        <p>Dubai, UAE</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Al Zahra Landscaping. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Portfolio data
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Emirates Hills Luxury Villa",
+                category: "villa",
+                image: "https://kimi-web-img.moonshot.cn/img/www.livingacre.com/6ec786af140bc3f291b3f37626902dad1f29a868.jpg",
+                description: "Complete landscape transformation featuring modern design elements, sustainable planting, and smart irrigation systems.",
+                location: "Emirates Hills",
+                year: "2024",
+                area: "2,500 sqm",
+                services: ["Villa Landscaping", "Irrigation", "Lighting"]
+            },
+            {
+                id: 2,
+                title: "Palm Jumeirah Tropical Garden",
+                category: "garden",
+                image: "https://kimi-web-img.moonshot.cn/img/avlandscaping.ae/7ee83dc01fb711af206238eaf1a07145b4ebac7b.jpeg",
+                description: "Tropical-inspired garden design with water features, outdoor living spaces, and climate-adapted plantings.",
+                location: "Palm Jumeirah",
+                year: "2024",
+                area: "1,800 sqm",
+                services: ["Garden Design", "Water Features", "Outdoor Living"]
+            },
+            {
+                id: 3,
+                title: "Arabian Ranches Outdoor Oasis",
+                category: "construction",
+                image: "https://kimi-web-img.moonshot.cn/img/i.pinimg.com/e44b377344eeec94a39bfa8ca9838ed36a288658.jpg",
+                description: "Comprehensive outdoor construction including pergola, outdoor kitchen, and entertainment areas.",
+                location: "Arabian Ranches",
+                year: "2024",
+                area: "3,200 sqm",
+                services: ["Outdoor Construction", "Pergola", "Outdoor Kitchen"]
+            },
+            {
+                id: 4,
+                title: "Downtown Dubai Commercial Plaza",
+                category: "commercial",
+                image: "https://kimi-web-img.moonshot.cn/img/static.wixstatic.com/f762eb311c600ba13d82e34d64fd4361ec831193.jpg",
+                description: "Modern commercial landscaping with sustainable design and low-maintenance plantings.",
+                location: "Downtown Dubai",
+                year: "2023",
+                area: "5,000 sqm",
+                services: ["Commercial Landscaping", "Sustainable Design", "Maintenance"]
+            },
+            {
+                id: 5,
+                title: "Jumeirah Golf Estates Villa",
+                category: "villa",
+                image: "https://kimi-web-img.moonshot.cn/img/green-creation.com/3b72210c223ea784a9debf7674499edf720d8766.png",
+                description: "Mediterranean-inspired villa landscaping with olive groves, herb gardens, and terraced design.",
+                location: "Jumeirah Golf Estates",
+                year: "2023",
+                area: "3,800 sqm",
+                services: ["Villa Landscaping", "Garden Design", "Irrigation"]
+            },
+            {
+                id: 6,
+                title: "Al Barari Desert Garden",
+                category: "garden",
+                image: "https://kimi-web-img.moonshot.cn/img/cdn-ljodh.nitrocdn.com/2487308d544a3d98484b52a6b5a26d285fa5129b.jpg",
+                description: "Desert-adapted garden showcasing native plants and sustainable water management.",
+                location: "Al Barari",
+                year: "2023",
+                area: "2,200 sqm",
+                services: ["Garden Design", "Native Plants", "Water Management"]
+            },
+            {
+                id: 7,
+                title: "Dubai Hills Estate Modern Landscape",
+                category: "villa",
+                image: "https://kimi-web-img.moonshot.cn/img/antonovich-design.ae/3f205923dec67899dc4c6dd5974c2fe8d6547981.jpeg",
+                description: "Contemporary villa landscaping with geometric design, smart technology, and minimalist aesthetics.",
+                location: "Dubai Hills Estate",
+                year: "2024",
+                area: "2,900 sqm",
+                services: ["Villa Landscaping", "Smart Technology", "Modern Design"]
+            },
+            {
+                id: 8,
+                title: "Business Bay Rooftop Garden",
+                category: "commercial",
+                image: "https://kimi-web-img.moonshot.cn/img/www.livingacre.com/1f6db64bd7d833c1675dac317f69c71ba78baa03.jpg",
+                description: "Innovative rooftop garden with vertical landscaping and urban farming elements.",
+                location: "Business Bay",
+                year: "2023",
+                area: "800 sqm",
+                services: ["Commercial Landscaping", "Vertical Gardens", "Urban Farming"]
+            },
+            {
+                id: 9,
+                title: "Mirdif Family Garden",
+                category: "garden",
+                image: "https://kimi-web-img.moonshot.cn/img/panameralandscape.com/e61ece3dcb54806694b28becf2bb96db10423a6b.jpg",
+                description: "Family-friendly garden design with play areas, entertainment spaces, and edible gardens.",
+                location: "Mirdif",
+                year: "2024",
+                area: "1,500 sqm",
+                services: ["Garden Design", "Family Areas", "Edible Gardens"]
+            },
+            {
+                id: 10,
+                title: "Jumeirah Island Luxury Outdoor Living",
+                category: "construction",
+                image: "https://kimi-web-img.moonshot.cn/img/www.duconodl.com/388b34f6c9576b25d47ef03d718cf69eda973db2.jpg",
+                description: "Luxury outdoor living space with infinity pool, outdoor kitchen, and entertainment pavilion.",
+                location: "Jumeirah Islands",
+                year: "2024",
+                area: "4,200 sqm",
+                services: ["Outdoor Construction", "Pool Design", "Entertainment Areas"]
+            },
+            {
+                id: 11,
+                title: "Victory Heights Golf Course Landscaping",
+                category: "commercial",
+                image: "https://kimi-web-img.moonshot.cn/img/poolsgardensuae.com/526678730aee3715141c03efb47b776942967b5d.png",
+                description: "Golf course landscaping with native grasses, water features, and strategic tree placement.",
+                location: "Victory Heights",
+                year: "2023",
+                area: "12,000 sqm",
+                services: ["Commercial Landscaping", "Golf Course Design", "Native Planting"]
+            },
+            {
+                id: 12,
+                title: "The Lakes Mediterranean Garden",
+                category: "garden",
+                image: "https://kimi-web-img.moonshot.cn/img/gardendrum.com/b944034dc39147131146b828afafd8e27db5f3c6.jpg",
+                description: "Mediterranean-inspired garden with terracotta elements, herb gardens, and citrus trees.",
+                location: "The Lakes",
+                year: "2023",
+                area: "1,200 sqm",
+                services: ["Garden Design", "Mediterranean Style", "Herb Gardens"]
+            }
+        ];
+        
+        // Initialize portfolio
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPortfolio(portfolioData);
+            initializeFilters();
+            initializeFeaturedCarousel();
+            animateCounters();
+        });
+        
+        // Render portfolio grid
+        function renderPortfolio(data) {
+            const grid = document.getElementById('portfolioGrid');
+            grid.innerHTML = data.map(item => `
+                <div class="masonry-item portfolio-item bg-white rounded-2xl shadow-lg overflow-hidden" 
+                     data-category="${item.category}" 
+                     onclick="openLightbox(${item.id})">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-forest-green mb-2">${item.title}</h3>
+                        <p class="text-gray-600 text-sm mb-4">${item.description}</p>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-forest-green font-medium">${item.location}</span>
+                            <span class="text-gray-500">${item.year}</span>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            ${item.services.map(service => `
+                                <span class="bg-forest-green/10 text-forest-green px-2 py-1 rounded text-xs">${service}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Initialize filters
+        function initializeFilters() {
+            const filterButtons = document.querySelectorAll('.portfolio-filter');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-forest-green', 'text-white');
+                        btn.classList.add('bg-gray-100', 'text-gray-600');
+                    });
+                    this.classList.add('active', 'bg-forest-green', 'text-white');
+                    this.classList.remove('bg-gray-100', 'text-gray-600');
+                    
+                    // Filter portfolio
+                    const filteredData = filter === 'all' 
+                        ? portfolioData 
+                        : portfolioData.filter(item => item.category === filter);
+                    
+                    renderPortfolio(filteredData);
+                });
+            });
+        }
+        
+        // Initialize featured carousel
+        function initializeFeaturedCarousel() {
+            new Splide('#featuredCarousel', {
+                type: 'loop',
+                perPage: 1,
+                perMove: 1,
+                gap: '2rem',
+                autoplay: true,
+                interval: 5000,
+                breakpoints: {
+                    768: {
+                        perPage: 1,
+                    }
+                }
+            }).mount();
+        }
+        
+        // Lightbox functionality
+        function openLightbox(projectId) {
+            const project = portfolioData.find(item => item.id === projectId);
+            if (project) {
+                document.getElementById('lightboxImage').src = project.image;
+                document.getElementById('lightboxTitle').textContent = project.title;
+                document.getElementById('lightboxDescription').textContent = `${project.description} | ${project.location} | ${project.year} | ${project.area}`;
+                document.getElementById('lightbox').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+        
+        // Close lightbox on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+        // Animate counters
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                counter.textContent = target.toLocaleString();
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current).toLocaleString();
+                            }
+                        }, 16);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+    </script>
+</body>
+</html>
