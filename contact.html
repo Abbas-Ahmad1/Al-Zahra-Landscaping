@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - Al-Zahra Landscaping | Get a Free Quote in Dubai</title>
     <meta name="description" content="Contact Al Zahra Landscaping for expert landscaping services in Dubai. Free consultation and quote. Call +971 55 560 4136 or email info@alzahralandscaping.com">
+    <link rel="icon" type="image/png" href="resources/company-logo.png">
+    <meta property="og:title" content="Contact Us - Al-Zahra Landscaping | Get a Free Quote in Dubai">
+    <meta property="og:description" content="Contact Al Zahra Landscaping for expert landscaping services in Dubai. Free consultation and quote. Call +971 55 560 4136 or email info@alzahralandscaping.com">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="resources/hero-landscape.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us - Al-Zahra Landscaping | Get a Free Quote in Dubai">
+    <meta name="twitter:description" content="Contact Al Zahra Landscaping for expert landscaping services in Dubai. Free consultation and quote. Call +971 55 560 4136 or email info@alzahralandscaping.com">
+    <meta name="twitter:image" content="resources/hero-landscape.jpg">
     
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -365,8 +374,9 @@
                         
                         <div>
                             <button type="submit" class="btn-primary w-full text-white py-4 rounded-lg font-medium text-lg">
-                                Send Message & Get Free Quote
+                                Send via WhatsApp & Get Free Quote
                             </button>
+                            <p class="text-sm text-gray-500 text-center">Submitting opens WhatsApp with your details filled in — press send there to deliver your quote request.</p>
                         </div>
                     </form>
                 </div>
@@ -641,18 +651,24 @@
                     return;
                 }
                 
-                // Simulate form submission
-                const submitButton = this.querySelector('button[type="submit"]');
-                const originalText = submitButton.textContent;
-                submitButton.textContent = 'Sending...';
-                submitButton.disabled = true;
-                
-                setTimeout(() => {
-                    showNotification('Thank you for your message! We\'ll get back to you within 24 hours.', 'success');
-                    contactForm.reset();
-                    submitButton.textContent = originalText;
-                    submitButton.disabled = false;
-                }, 2000);
+                // Build a WhatsApp message and open WhatsApp — the request is
+                // only delivered once the visitor presses send in WhatsApp.
+                const lines = [
+                    'Hello Al-Zahra Landscaping, I would like a free quote.',
+                    '',
+                    'Name: ' + data.firstName + ' ' + data.lastName,
+                    'Phone: ' + data.phone,
+                    'Email: ' + data.email
+                ];
+                if (data.propertyType) lines.push('Property Type: ' + data.propertyType);
+                if (data.areaSize) lines.push('Area Size (sqm): ' + data.areaSize);
+                if (selectedServices.length) lines.push('Services Needed: ' + selectedServices.join(', '));
+                if (data.contactMethod) lines.push('Preferred Contact Method: ' + data.contactMethod);
+                lines.push('', 'Project Description:', data.description);
+
+                const whatsappUrl = 'https://wa.me/971555604136?text=' + encodeURIComponent(lines.join('\n'));
+                showNotification('Opening WhatsApp… your message will be sent from WhatsApp.', 'success');
+                window.open(whatsappUrl, '_blank');
             });
         });
         
